@@ -21,3 +21,9 @@ brew "bat"
 brew "watch"
 # Command-line packet analyzer
 brew "tcpdump"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
+# Platform keystore credential helper for Docker
+brew "docker-credential-helper"
+# Docker CLI plugin for extended build capabilities with BuildKit
+brew "docker-buildx"
