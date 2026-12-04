@@ -1,7 +1,9 @@
 # set location for weather
+# shellcheck disable=2034
 CITY="San+Francisco"
 
 # Set TTY for GPG commit signing
+# shellcheck disable=2046,2155
 export GPG_TTY=$(tty)
 
 # ENV vars for tf.sh
