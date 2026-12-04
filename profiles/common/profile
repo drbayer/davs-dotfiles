@@ -103,13 +103,13 @@ if [[ -f "${DOTFILES_BASEDIR}/profiles/common/helpers/xbar_utils.sh" ]]; then
 fi
 
 # Add go binary dir to PATH after loading profile to allow different values by profile
-if [[ -n $GOBIN ]]; then
-    export PATH="$PATH:$GOBIN"
-elif [[ -n $GOPATH ]]; then
-    export PATH="$PATH:$GOPATH/bin"
-else
-    export PATH="$PATH:$HOME/go/bin"
-fi
+# if [[ -n $GOBIN ]]; then
+#     export PATH="$PATH:$GOBIN"
+# elif [[ -n $GOPATH ]]; then
+#     export PATH="$PATH:$GOPATH/bin"
+# else
+#     export PATH="$PATH:$HOME/go/bin"
+# fi
 
 # remove duplicates in PATH:
 PATH=$(echo -n "${PATH}" | /usr/bin/awk -v RS=: -v ORS=: '!($0 in a) {a[$0]; print}')
