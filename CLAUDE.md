@@ -20,7 +20,7 @@ Scripts inside `profiles/common/` and `profiles/active/` are loaded in lexicogra
 ### Loading Order (profile entrypoint: `profiles/common/profile`)
 
 1. Sources `~/.bashrc` (which sets `DOTFILES_BASEDIR`)
-2. Pulls latest dotfiles from git
+2. Pulls latest dotfiles from git, unless `HEADLESS` is set to any non-empty value. Unattended processes (scheduled jobs, `claude -p`) set it to skip the SSH `git pull`, because without an SSH agent it hangs on every shell start.
 3. Sources all `[0-9]{2}_*.sh` scripts from `profiles/common/` then `profiles/active/`
 4. Sources `profiles/active/profile.sh` if present
 5. Sources helper utilities (`profile_utils.sh`, `xbar_utils.sh`)

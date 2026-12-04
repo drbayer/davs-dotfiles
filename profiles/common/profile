@@ -55,8 +55,12 @@ shopt -s histappend
 # DOTFILES_BASEDIR is set in ~/.bashrc
 [[ -f "${HOME}/.bashrc" ]] && source "${HOME}/.bashrc"
 
-# update with remote changes before loading the remaining profile
-if [[ -d "$DOTFILES_BASEDIR" ]]; then
+# update with remote changes before loading the remaining profile.
+# Skipped when HEADLESS is set (any unattended process, e.g. scheduled Claude runs). They can't use the
+# SSH agent, so the pull would hang until it times out on every shell start.
+if [[ -n "${HEADLESS:-}" ]]; then
+    :
+elif [[ -d "$DOTFILES_BASEDIR" ]]; then
     echo "Updating dotfiles"
     # shellcheck disable=SC2164
     cd "$DOTFILES_BASEDIR"
