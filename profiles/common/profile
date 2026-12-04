@@ -81,6 +81,7 @@ re='[0-9]{2}_.*\.sh$'
 for script in "${DOTFILES_BASEDIR}"/profiles/common/* "${DOTFILES_BASEDIR}"/profiles/active/*; do
     if [[ $script =~ $re ]]; then
         # shellcheck source=/dev/null
+        echo "$script" && pause 1
         source "${script}"
     fi
 done
@@ -122,5 +123,5 @@ export PATH
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 export PATH="$PATH:$HOME/.rvm/bin"
 
-# [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*
+[[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*
 
