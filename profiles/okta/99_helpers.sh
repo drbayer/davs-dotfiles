@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 
+EXCLUDE_FILES="ckp_setup.sh"
 for file in "${DOTFILES_BASEDIR}"/profiles/okta/helpers/*.sh; do
-    # shellcheck disable=SC1090
-    . "$file"
+    if [[ "$EXCLUDE_FILES" != *"$file"*  ]]; then
+        # shellcheck disable=SC1090
+        . "$file"
+    fi
 done

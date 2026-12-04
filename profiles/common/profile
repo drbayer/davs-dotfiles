@@ -81,7 +81,6 @@ re='[0-9]{2}_.*\.sh$'
 for script in "${DOTFILES_BASEDIR}"/profiles/common/* "${DOTFILES_BASEDIR}"/profiles/active/*; do
     if [[ $script =~ $re ]]; then
         # shellcheck source=/dev/null
-        echo "$script" && sleep 1
         source "${script}"
     fi
 done
