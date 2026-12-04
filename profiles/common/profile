@@ -1,3 +1,6 @@
+#! /usr/bin/env bash
+# shellcheck disable=1091
+
 # The following lines were added by Docker Desktop to add commands to your PATH.
 export PATH="$PATH:/Users/david.bayer/.docker/bin"
 # End of Docker Desktop section.
@@ -102,19 +105,19 @@ if [[ -f "${DOTFILES_BASEDIR}/profiles/common/helpers/xbar_utils.sh" ]]; then
     source "${DOTFILES_BASEDIR}/profiles/common/helpers/xbar_utils.sh"
 fi
 
-# Add go binary dir to PATH after loading profile to allow different values by profile
-# if [[ -n $GOBIN ]]; then
-#     export PATH="$PATH:$GOBIN"
-# elif [[ -n $GOPATH ]]; then
-#     export PATH="$PATH:$GOPATH/bin"
-# else
-#     export PATH="$PATH:$HOME/go/bin"
-# fi
+Add go binary dir to PATH after loading profile to allow different values by profile
+if [[ -n $GOBIN ]]; then
+    export PATH="$PATH:$GOBIN"
+elif [[ -n $GOPATH ]]; then
+    export PATH="$PATH:$GOPATH/bin"
+else
+    export PATH="$PATH:$HOME/go/bin"
+fi
 
 # remove duplicates in PATH:
-PATH=$(echo -n "${PATH}" | /usr/bin/awk -v RS=: -v ORS=: '!($0 in a) {a[$0]; print}')
-PATH="${PATH%:}"    # remove trailing colon
-export PATH
+# PATH=$(echo -n "${PATH}" | /usr/bin/awk -v RS=: -v ORS=: '!($0 in a) {a[$0]; print}')
+# PATH="${PATH%:}"    # remove trailing colon
+# export PATH
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 export PATH="$PATH:$HOME/.rvm/bin"
