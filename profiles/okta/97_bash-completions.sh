@@ -12,6 +12,6 @@ complete -C '/usr/local/bin/aws_completer' aws
 if [[ -d /opt/okta/etc/bash_completion.d ]]; then
     for completion in /opt/okta/etc/bash_completion.d/*; do
         # shellcheck disable=SC1090
-        source "$completion"
+        # source "$completion"
     done
 fi
