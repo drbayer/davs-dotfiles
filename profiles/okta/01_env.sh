@@ -8,4 +8,4 @@ export GPG_TTY=$(tty)
 export OKTA_USER=david.bayer
 
 export TFENV_CONFIG_DIR="$HOME/.tfenv"
-export PATH="$HOME/bin:$PATH"
+export PATH="/opt/okta/bin:$HOME/bin:$PATH"
