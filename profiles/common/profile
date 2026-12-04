@@ -91,7 +91,6 @@ echo
 echo "Welcome to Bash $BASH_VERSION"
 echo 
 
-
 if [[ -f "${DOTFILES_BASEDIR}/profiles/active/profile.sh" ]]; then
     echo "Loading ${DOTFILES_PROFILE:=active} profile"
     . "${DOTFILES_BASEDIR}/profiles/active/profile.sh"
@@ -105,7 +104,7 @@ if [[ -f "${DOTFILES_BASEDIR}/profiles/common/helpers/xbar_utils.sh" ]]; then
     source "${DOTFILES_BASEDIR}/profiles/common/helpers/xbar_utils.sh"
 fi
 
-Add go binary dir to PATH after loading profile to allow different values by profile
+# Add go binary dir to PATH after loading profile to allow different values by profile
 if [[ -n $GOBIN ]]; then
     export PATH="$PATH:$GOBIN"
 elif [[ -n $GOPATH ]]; then
